@@ -5,7 +5,7 @@
  */
 
 // 사용힐 모듈 지정
-var app = require('../app');
+var app = require('../app'); // car -> CJS: CommonJS(20009) => 브라루저에서 동작 X
 var debug = require('debug')('cloud-app:server');
 var http = require('http');
 

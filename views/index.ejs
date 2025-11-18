@@ -16,5 +16,24 @@
       <%-include(pageName) %>
       <%-include("include/footer.ejs") %>
     </div>
+
+    <script type="module">
+      // windoe localstorage에 하단 정보 가져오기(login.ejs 참고)
+      const email = window.localStorage.getItem('email')
+      // 정보 존재 = 로그인 성공
+      if(email){
+        document.querySelector("#login").style.display = 'none' // 로그인
+        document.querySelector("#logout").style.display = 'block' // 로그아웃 
+        document.querySelector("#myEmail").style.display = 'block' // 로그인한 이메일
+        document.querySelector("#myEmail").querySelector("a").textContent = email; // 로그인한 이메일              
+        document.querySelector("#cart").style.display = 'block' // 장바구니       
+        document.querySelector("#mypage").style.display = 'block' // 마이페이지
+      }
+      else{
+        document.querySelector("#cart").style.display = 'none' // 장바구니         
+        document.querySelector("#mypage").style.display = 'none' // 마이페이지
+      }
+    </script>   
+  
   </body>
 </html>

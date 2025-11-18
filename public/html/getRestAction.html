@@ -1,0 +1,16 @@
+<script>
+  // console.log('getRestAction.html 페이지 호출');
+  const paramString = "email=kiwi@hot.com&password=12345678";
+  // URLSearchParams: URL의 쿼리 문자열(파라미터)을 다루는 객체
+  //               - get: 파라미터 값 가져오기
+  let searchParams = new URLSearchParams(paramString);
+  console.log(`email: ${searchParams.get('email')}, password: ${searchParams.get('password')}`);
+
+  console.log(window.location.search);
+</script>
+
+<!--
+Rest(철학)과 Restful
+- Rest: 웹에서 자원을 표현하고 전송하는 방식에 대한 규칙
+- Restful: 원칙을 잘 지킨 구현체(API)
+        : CRUD(Create / Read / Update / Delete) -> POST/GET/PUT/DELETE 

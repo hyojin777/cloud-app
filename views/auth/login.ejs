@@ -1,1 +1,98 @@
-<h2>로그인 페이지</h2>
+<div class="row my-5 justify-content-center">
+  <div class="col-8 col-md-6 col-lg-4">
+    <h3 class="text-center mb-5">로그인</h3>
+    <form id="frm" method="post">
+      <div class="input-group my-2">
+        <div class="input-group-text">이 메 일</div>
+        <input class="form-control" id="email" value="kiwi@hot.com" />
+      </div>
+      <div class="input-group">
+        <div class="input-group-text">비밀번호</div>
+        <input class="form-control" id="password" type="password" value="12345678" />
+      </div>
+      <div class="my-3">
+        <button type="submit" class="btn btn-success w-100">로그인</button>
+      </div>
+      <div class="my-3">
+        <button id="google" type="button" class="btn btn-primary w-100">Google</button>
+      </div>
+      <div class="my-3">
+        <button onclick="handleNaverLogin(event)" type="button" class="btn btn-secondary w-100">Naver</button>
+      </div>
+      <div class="text-end mt-3">
+        <span id="join">
+          <a href="/users/join">회원가입</a>
+          <!-- <a href="/users/join">회원가입2</a> -->
+        </span>
+        <span id="profile" style="display: none">
+          <a href="/profile">정보수정</a>
+        </span>
+      </div>
+    </form>
+    <div class="my-3">
+      <button onclick="handleKakaoLogin(event)" style="border: none; background: none; padding: 0; outline: none">
+        <img src="/images/kakao_login_medium_wide.png" alt="카카오로그인" />
+      </button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+// type module이면 ESM이다.
+// package.json파일에는 type이 CJS(commonjs)로 설정되어 있다.
+// 한 파일 안에서는 CJS와 ESM은 섞어 쓸 수 없다.
+
+  // 이메일 주소와 비밀번호로 사용자 로그인 
+  import { app } from '/javascripts/firebase.js'
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js"; // app 아님 중요!
+  // public > javascript > firebase.js -> export const app = XXXX 
+  const auth = getAuth(app);
+
+  // <form id="frm" method="post">
+  const frm = document.querySelector('#frm')
+  frm.addEventListener('submit', function(event) {
+    // submit 이슈 해결 하기 위해 아래 코드 추가함
+    //  - <button>에 type이 없으면 디폴트가 'submit'이므로
+    //   click 이벤트를 처리하지 않아도 서버로 전송이 됨
+    //  - 그렇기에 이벤트 전이를 막고자 event.preventDefault(); 반드시 호출!
+    event.preventDefault();
+
+    const email = document.querySelector('#email').value; // kiwi@hot.com
+    console.log(`사용자가 입력한 이메일 ${email}`);
+    const password = document.querySelector('#password').value; // 12345678
+    console.log(`사용자가 입력한 비밀번호 ${password}`);    
+
+
+    // signInWithEmailAndPassword: firebase에서 제공되는 메서드이며 파라미터 3개 존재
+    // 파이아베이스를 경유하기에 지연이 발생이 될 수 있음
+    // 메서드를 요청했을 때 firebade에서 파라미터 자리인 UserCredential에 인증된 정보를 주입해줌
+    signInWithEmailAndPassword(auth, email, password)
+    .then((userCredential) => {
+      // Signed in 
+      // 요청이 정상이면 서버로부터 data 변수에 정보를 돌려 받는다.
+      const user = userCredential.user;
+      console.log(user.uid);
+      console.log(user.email);
+      //로그인 성공 여부
+      if (user.uid) { // 응답(로그인 아이디, 비밀번호 존재)으로 보내준 UID가 있으면 참
+        // 참 = 로그인 성공
+        // windoe localstorage에 하단 정보 저장
+        window.localStorage.setItem("uid", user.uid);
+        window.localStorage.setItem("email", user.email);
+        // 'Home' 화면 전환
+        location.href="/";
+      }     
+      else
+      {
+        console.log("로그인 실패");
+      }
+    // ...
+    })
+    .catch((error) => {
+      const errorCode = error.code;
+      const errorMessage = error.message;
+    });
+
+  })
+
+</script>

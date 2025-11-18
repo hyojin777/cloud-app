@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>submit isssue</title>
+</head>
+<body>
+
+  <!-- 
+  type에 module을 사용하면 defer를 사용하지 않아도
+  스크립트 위치와 상관 없이 DOM에 접근이 가능하다 
+  -->
+    <script type="module">
+      const f_insert = document.querySelector("#f_insert");
+      const mem_id = document.querySelector("#mem_id").value;   
+
+      const f_update = document.querySelector("#f_update");      
+      const mem_email = document.querySelector("#mem_email").value; 
+      
+      // submit 이전
+      console.log(`submit이전 mem_id : ${mem_id}, mem_email : ${mem_email}`);  
+      // result: X 
+
+      // 아이디 전송 버튼의 submit 이후
+      f_insert.addEventListener('submit', function(){
+      console.log(`아이디 전송의 submit했을 때 mem_id : ${mem_id}`);
+      // result: X  -> type이 'button'이기에 이벤트 진행 안함 
+      })      
+
+      // 이메일 전송 버튼의 submit 이후
+      f_update.addEventListener('submit', function(event){
+      event.preventDefault(); //이벤트 전이 막아줌
+      
+      console.log(`이메일 전송의 submit했을 때 mem_email : ${mem_email}`);
+      // result: X  -> 이벤트 전이 막기 전에 정의했기에 존재 X      
+      const mem_email2 = document.querySelector("#mem_email").value; 
+      console.log(`이메일 전송의 submit2했을 때 mem_email : ${mem_email2}`);
+      // result: O  -> 이벤트 전이 막은 후에 정의했기에 존재 
+      })
+
+      // 웹 url 주소 가져오기 + 필요 부분 가져오기 
+      const url = window.location.search;
+      const mem_email3 = new URLSearchParams(url);
+      console.log(mem_email3.get("mem_email"));
+
+    </script>
+
+  <form id="f_insert" method="get">
+    <input type="text" id="mem_id" name="mem_id"><br>
+    <input type="button" value="아이디 전송"><br>
+  </form>
+
+  <hr>
+
+  <form id="f_update" method="get">
+    <input type="text" id="mem_email" name="mem_email"><br>
+    <button type="submit">이메일 전송</button><br>
+  </form>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script>
+    function login() {
+      // http://192.168.0.55:5500/public/html/getRest.html
+      // 로그인 버튼 클릭 -> login()호출 -> 전송 (document -> getRestAction.html)
+      // http://192.168.0.55:5500/public/html/getRestAction.html?email=kiwi@hot.com 
+      // -> 유출이 되기 때문에 보안성이 취약하다     
+      document.querySelector('#f_login').submit();
+    }
+  </script>
+</head>
+<body>
+  <!-- 
+  <form>: 사용자 입력을 서버로 전송하는 영역 ex) 로그인, 회원가입, 검색창 
+        - method: 전송 방식 
+            -> get: 데이터를 URL에 붙여서 전송 
+        - action: 전송 대상 
+  -->
+  <form id="f_login" method="get" action="getRestAction.html">
+    email: <input type="text" id="email" name="email"><br>
+    password: <input type="password" id="password" name="password"><br>
+    <input type="button" value="로그인" onclick="login()">
+  </form>
+</body>
+</html>

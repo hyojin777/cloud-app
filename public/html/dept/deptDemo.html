@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>deptDemo.html</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.7/handlebars.min.js"></script>
+</head>
+
+<body>
+  <script id="hb-dept" type="text/x-handlebars-template">
+    <ul>
+      {{#each depts}}
+      <li>{{deptno}}, {{dname}}, {{loc}}</li>
+      {{/each}}
+    </ul>
+  </script>
+
+  <div class="dept">핸들바스템플릿이 삽입됩니다.</div>
+
+  <script type="text/javascript">
+    const data = {
+      depts: [
+        {deptno:10, dname:"개발1팀", loc:"서울"},
+        {deptno:20, dname:"운영팀", loc:"제주"},
+        {deptno:30, dname:"품질관리팀", loc:"세종"}
+      ]
+    }
+
+  //핸들바스템플릿 가져오기
+  const source = document.querySelector("#hb-dept").innerHTML
+  //템플릿 컴파일 - 매핑(데이터와 테이블태그 머지)
+  const template = Handlebars.compile(source)
+  //데이터와 html렌더링
+  const html = template(data)
+  //결과 출력
+  document.querySelector(".dept").innerHTML = html
+  </script>  
+</body>
+</html>

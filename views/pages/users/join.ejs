@@ -1,0 +1,63 @@
+<div class="row my-5 justify-content-center">
+    <div class="col-8 col-md-6 col-lg-4">
+      <h3 class="text-center mb-5">회원가입</h3>
+      <form id="join" name="frm" method="post">
+        <div class="input-group my-2">
+          <div class="input-group-text">이 메 일</div>
+          <input class="form-control" id="email" name="email" value="tomato@hot.com" />
+        </div>
+        <div class="input-group">
+          <div class="input-group-text">비밀번호</div>
+          <input
+            class="form-control"
+            id="password"
+            name="password"
+            type="password"
+            value="12345678"
+          />
+        </div>
+        <div class="my-3">
+          <button type="submit" class="btn btn-success w-100">회원가입</button>
+        </div>
+        <div class="text-end mt-3"><a href="/login">로그인</a></div>
+      </form>
+    </div>
+  </div>
+
+<script type="module">
+  // 이메일 주소와 비밀번호로 사용자 회원가입
+  import { app } from '/javascripts/firebase.js'
+  import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js"; // app 아님 중요!
+  
+  const auth = getAuth(app);
+
+  // <form id="join" name="frm" method="post">
+  const join = document.querySelector("#join")
+  join.addEventListener('submit', function(event) {  
+  // submit 이슈 해결 하기 위해 아래 코드 추가함
+  event.preventDefault(); 
+
+  const u_email = document.querySelector('#email').value; 
+  const u_password = document.querySelector('#password').value;
+
+  console.log(`u_email: ${u_email}, u_password: ${u_password}`);
+
+
+  // createUserWithEmailAndPassword: firebase에서 제공되는 메서드이며 파라미터 3개 존재
+  createUserWithEmailAndPassword(auth, u_email, u_password)
+  .then((userCredential) => {
+    console.log("회원가입 성공");
+    // Signed up 
+    // 요청이 정상이면 서버로부터 data 변수에 정보를 준다.(신규 계정 생성)
+    //const user = userCredential.user;
+    location.href = "/login"; 
+  })
+  .catch((error) => {
+    const errorCode = error.code;
+    const errorMessage = error.message;
+    console.log(`${errorCode}, ${errorMessage}`);     
+    // ..
+  });
+
+  });
+</script>
